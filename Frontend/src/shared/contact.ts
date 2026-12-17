@@ -2,14 +2,12 @@ import type { SettingDto } from "../services/settingService";
 
 /**
  * Single source for the store's contact numbers.
- * Set PHONE / WHATSAPP below once the real numbers are confirmed, and every
- * place (top bar, footer, WhatsApp order buttons) switches together.
- * While they are null, behaviour is unchanged: the API settings are used, and
- * the footer keeps its old number.
+ * PHONE / WHATSAPP are the confirmed numbers and override the API settings, so
+ * every place (top bar, footer, WhatsApp order buttons) switches together.
  */
-const PHONE: string | null = null;       // e.g. "01xxxxxxxxx"
-const WHATSAPP: string | null = null;    // international digits, e.g. "201xxxxxxxxx"
-const LEGACY_FOOTER_PHONE = "01275414542"; // remove once PHONE is set
+const PHONE: string | null = "01001140427";      // local display form
+const WHATSAPP: string | null = "201001140427";  // international digits for wa.me
+const LEGACY_FOOTER_PHONE = "01001140427";
 
 const digits = (s: string) => s.replace(/\D/g, "");
 
