@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from "react-router";
 import { GOLD, CARD } from "../store/constants";
 import { GoldBtn } from "../components/shared/GoldBtn";
 import { settingService } from "../services/settingService";
+import { getContact, whatsappLink } from "../shared/contact";
 import { usePageTitle } from "../shared/usePageTitle";
 
 export function SuccessPage() {
@@ -14,10 +15,11 @@ export function SuccessPage() {
   const [whatsappUrl, setWhatsappUrl] = useState<string>("");
 
   useEffect(() => {
+    const text = "السلام عليكم، عندي استفسار عن طلبي";
     settingService
       .getSettings()
-      .then((s) => setWhatsappUrl(s.whatsappUrl || ""))
-      .catch(() => setWhatsappUrl(""));
+      .then((s) => setWhatsappUrl(whatsappLink(getContact(s).whatsapp, text)))
+      .catch(() => setWhatsappUrl(whatsappLink(getContact().whatsapp, text)));
   }, []);
 
   return (
